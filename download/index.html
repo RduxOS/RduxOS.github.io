@@ -20,6 +20,10 @@
     .panel{padding:24px;margin:22px 0;background:rgba(255,253,246,.86);border:1px solid var(--line);border-radius:9px}.panel p:last-child{margin-bottom:0}
     ul{padding-left:22px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;padding:11px 16px;background:var(--yellow);border:1px solid var(--ink);border-radius:6px;color:var(--ink);font-size:12px;font-weight:850;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
     .note{padding:18px 20px;background:#fbe3d4;border:1px solid #eab99e;border-radius:8px;font-size:13px}.note strong{color:var(--orange-dark)}
+    .redox-phone-wordmark{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;background:#211f1d;border:1px solid var(--ink);border-radius:8px;color:#fff9e9;text-align:center;letter-spacing:-.08em}
+    .wordmark-redox{font:900 clamp(36px,6vw,66px)/.9 ui-sans-serif,system-ui,sans-serif;color:#f1eee5}
+    .wordmark-phone{font:900 clamp(43px,7vw,78px)/.9 ui-sans-serif,system-ui,sans-serif;color:#d96a45;letter-spacing:-.09em}
+    .wordmark-caption{margin-top:17px;font:750 9px/1.4 ui-monospace,monospace;letter-spacing:.22em;color:#d6c9b5}
     footer{border-top:1px solid var(--line);border-bottom:0;padding:24px 0;color:var(--muted);font-size:11px}
     @media(max-width:700px){.board{grid-template-columns:1fr}.board img{max-height:360px;object-fit:contain}main{padding-top:48px}header .wrap{padding:14px 0}}
   </style>
@@ -75,8 +79,10 @@
       <div class="eyebrow">Related project · Mobile development</div>
       <h2>Redox Phone 📱</h2>
       <div class="board">
-        <div>
-          <img src="https://raw.githubusercontent.com/danimesq/RedoxPhone/refs/heads/main/Android_robot_with_hairy_heart.svg" alt="Redox Phone emblem: Android robot with a hairy heart">
+        <div class="redox-phone-wordmark" role="img" aria-label="Redox Phone">
+          <span class="wordmark-redox">REDOX</span>
+          <span class="wordmark-phone">PHONE</span>
+          <span class="wordmark-caption">AN INDEPENDENT MOBILE OS</span>
         </div>
         <div>
           <p>Redox Phone is a related effort exploring an independent operating system for Android-era devices. Its work and hardware roadmap are maintained separately from the Orange Pi One Rdux download track.</p>
