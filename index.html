@@ -166,6 +166,7 @@
         <a href="#roadmap">Roadmap</a>
         <a href="#repositories">Repositories</a>
         <a href="#tools">Tools & openness</a>
+        <a href="#redox-phone">Redox Phone</a>
         <a href="/download/">Download</a>
       </nav>
     </div>
@@ -380,6 +381,19 @@
       <div class="callout"><strong>Rdux chooses a different engineering culture.</strong> We want a harmonious environment in which humans and AI tools can work together openly. AI can help investigate, implement, test, document, and review. Humans remain responsible for architecture, security, licensing, validation, and every decision to ship. Accountability should be a requirement; tool exclusion should not be the default.</div>
       <p style="margin-top:22px">There is a cost to making a low-level development culture human-only by policy. It narrows the ways people can participate, especially when modern tools can help newcomers understand unfamiliar systems and help small teams tackle work that once demanded much larger organizations. A programming language can be powerful and elegant while still being difficult to approach. That difficulty should invite better tooling and shared understanding, not become a gatekeeping principle.</p>
       <p>The deeper risk is a widening gap between software people use and software they can meaningfully inspect, explain, or maintain. AI-assisted development can make that gap worse when output is accepted blindly. But banning the tools does not solve the underlying problem either. Rdux's answer is transparent, human-accountable, AI-accelerated engineering: publish the work, preserve the evidence, review the changes, and make the system understandable.</p>
+
+      <h3 style="margin-top:34px">The codebase must be understood before it is changed.</h3>
+      <p>An AI system working on a serious codebase should not behave like an autocomplete with commit access. It should first build a model of the repository: identify subsystem boundaries, architecture-specific contracts, ownership and lifetime rules, error propagation, invariants, test coverage, and the history behind unusual decisions. It should trace a change across callers, callees, data structures, build scripts, linker layouts, and runtime behavior before proposing a patch.</p>
+      <p>That process should be adversarial toward its own assumptions. Search for every caller. Read the surrounding implementation, not just the matching line. Check integer widths, alignment, overflow, partial failure, cleanup paths, concurrency, and privilege boundaries. Run the narrowest useful test, then the broader suite. Distinguish a successful compile from a successful boot, an emulator result from physical hardware, and a plausible explanation from evidence. If the repository does not prove something, say so.</p>
+      <p>There is an uncomfortable irony here: a carefully constrained AI-assisted workflow can be more systematic than a workflow maintained entirely by humans. It can repeatedly inspect call sites, compare architecture variants, enumerate failure paths, preserve a record of assumptions, and refuse to call a feature complete merely because it compiles. Human teams can do all of this too, of course, but fatigue, time pressure, fragmented ownership, and institutional habit can make it inconsistent. The point is not that AI is inherently safer. The point is that excluding AI does not magically create rigor, while using it with repository-wide context, explicit invariants, tests, and accountable review can raise the floor.</p>
+      <p>That advantage exists only when the AI is made to understand before it edits. A model that emits a convincing patch without tracing the codebase is not an engineering collaborator; it is a fast source of unreviewed risk. The standard should be higher than “the code looks right”: explain why the change preserves the system's contracts, show the tests that exercise it, identify what remains unverified, and leave maintainers with a clearer codebase than before.</p>
+      <div class="callout">
+        <strong>A concrete example from <a href="https://github.com/danimesq/kernel">danimesq/kernel</a>:</strong>
+        <p style="margin-top:10px">Reviewing the ARMv7 bring-up history reveals why repository-level understanding matters. AArch32 uses 32-bit <code>usize</code>, but the QEMU virtual platform describes UART MMIO registers using 64-bit cells in its device tree. The kernel change reads those FDT values as <code>u64</code>, then uses checked <code>usize::try_from</code> conversions before validating the address, alignment, and register-window size. Treating the values as native-width integers would confuse the device-tree format with the CPU's pointer width. <a href="https://github.com/danimesq/kernel/commit/d82cc227453a365359717fb76b1d7d6b8087454f">See the AArch32 FDT fix ↗</a>.</p>
+        <p>The same codebase also keeps ARM EHABI <code>.ARM.exidx</code> in its own ELF section because it has the dedicated <code>SHT_ARM_EXIDX</code> section type, instead of casually folding it into <code>.rodata</code>. That is a linker-format contract, not a stylistic preference. <a href="https://github.com/danimesq/kernel/commit/8ed19f5430affee3dda838382715f00966d18bd0">See the linker fix ↗</a>.</p>
+        <p>Another small but important example is propagating an ARMv7 floating-point context allocation failure rather than hiding it behind a success-shaped path. And the CI work separates target compilation and ELF metadata checks from a Cortex-A7 QEMU smoke boot, preserving logs and artifacts so that “it builds” is not confused with “it ran”. <a href="https://github.com/danimesq/kernel/commit/d32d4efeaf144a8bff2d04f24869f6689acb2c62">Allocation-error change ↗</a> · <a href="https://github.com/danimesq/kernel/commit/650906a7acec5ab2a333121213cbfe4798d358ed">QEMU smoke CI ↗</a>.</p>
+        <p>These are modest, specific engineering findings, not proof that the kernel is secure or that the ARMv7 port is complete. The repository's own <a href="https://github.com/danimesq/kernel/blob/main/docs/SECURITY-HARDENING-MINDSET.md">security-hardening guidance</a> explicitly distinguishes implemented work, unit tests, QEMU validation, physical-hardware validation, and what is still unverified. That evidence discipline is exactly what AI-assisted engineering should reinforce.</p>
+      </div>
       <p style="color:var(--muted);font-size:12px">This is Rdux's position and a critique of published contribution policies. It does not claim that Redox OS or Pop!_OS are developed entirely without automation, nor that their maintainers do not understand their own systems. The concern is about the contribution model and the development culture it encourages.</p>
     </section>
 
@@ -406,6 +420,30 @@
         <li><div><strong>Verify every claim and publish the evidence</strong><p>Use architecture test reports, hardware compatibility records, audit findings, independent build logs and hashes, bootstrap documentation, and terminology migration tests. A green CI run alone is not proof of a working device, complete audit, reproducible release, or self-hosted toolchain.</p></div></li>
         <li><div><strong>Use AI as an engineering multiplier</strong><p>Automate bounded work while retaining human review, clear contribution records, regression testing, security accountability, and maintainable documentation.</p></div></li>
       </ol>
+    </section>
+
+
+    <section class="section" id="redox-phone">
+      <div class="section-head">
+        <div class="eyebrow">A related mobile horizon</div>
+        <h2>Redox Phone: an Android-shaped world, without Android. 📱</h2>
+        <p>Redox Phone explores what it could mean to bring an independent operating system into the hardware ecosystem shaped by Android devices. Its chosen destination is the Samsung Galaxy S20 FE, with the exact Snapdragon and Exynos variants treated as distinct hardware targets.</p>
+      </div>
+      <div class="mascot-feature">
+        <div class="mascot-art">
+          <img src="https://raw.githubusercontent.com/danimesq/RedoxPhone/refs/heads/main/Android_robot_with_hairy_heart.svg" alt="Redox Phone emblem: an Android robot with a rusty-hearted, hairy-heart sticker" loading="lazy">
+        </div>
+        <div class="mascot-copy">
+          <div class="eyebrow">Redox Phone · Independent mobile bring-up</div>
+          <h3>A familiar robot. A different operating system.</h3>
+          <p>The Android robot represents the device ecosystem, not the operating system being built. The Redox electron-shell motif carries the Redox identity around it, while the rusty-red hairy heart gives the emblem its own history: a human misinterpretation of an old emoji artwork, recovered and deliberately re-signified. The heart is a reminder that even a mistake can acquire meaning when people choose to preserve and reinterpret it.</p>
+          <p>The project is not claiming that the Galaxy S20 FE is already supported. Its roadmap documents Linux hardware research, Snapdragon/Exynos comparison, an ARMv7-first priority, and a longer AArch64 Redox bring-up path. The ambition is an Android-era device running an independent system, not Android with a different coat of paint.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://github.com/danimesq/RedoxPhone" target="_blank" rel="noopener">Explore Redox Phone ↗</a>
+            <a class="button secondary" href="https://github.com/danimesq/RedoxPhone/blob/main/docs/PROJECT-DIRECTION-AND-POSTLINUXOS-ROADMAP.md" target="_blank" rel="noopener">Read the roadmap ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="repositories">
