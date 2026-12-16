@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5d85c">
+  <meta name="description" content="Rdux ARMv7 development progress and download status for the Orange Pi One.">
+  <title>Download & ARMv7 progress · Rdux</title>
+  <style>
+    :root{--paper:#fff9e9;--deep:#f4ecd7;--ink:#29251d;--muted:#716957;--line:#e4d8b9;--yellow:#f5d85c;--orange:#e96b35;--orange-dark:#b94720;--white:#fffdf6;--serif:Georgia,"Times New Roman",serif;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);background-image:radial-gradient(#d9cda9 .55px,transparent .55px);background-size:9px 9px;font:16px/1.65 var(--sans)}
+    a{color:var(--orange-dark);text-underline-offset:3px}.wrap{width:min(100% - 40px,980px);margin:auto}
+    header,footer{background:rgba(244,236,215,.92);border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .brand{font-weight:850;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.04em}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;font-weight:750}nav a{text-decoration:none}
+    main{padding:70px 0 90px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.17em;font-weight:850;color:var(--orange-dark)}
+    h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.045em;line-height:1.05}h1{font-size:clamp(46px,8vw,82px);margin:14px 0 18px}h2{font-size:clamp(30px,5vw,44px);margin:8px 0 14px}
+    .lede{font:22px/1.45 var(--serif);max-width:780px;color:#514a3b}.board{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin:42px 0;padding:24px;background:var(--white);border:1px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink)}
+    .board img{display:block;width:100%;height:auto;border-radius:8px}.credit{font-size:11px;color:var(--muted);margin-top:8px}.status{display:inline-block;padding:4px 8px;border:1px solid var(--orange);border-radius:3px;color:var(--orange-dark);background:#fbe3d4;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+    .panel{padding:24px;margin:22px 0;background:rgba(255,253,246,.86);border:1px solid var(--line);border-radius:9px}.panel p:last-child{margin-bottom:0}
+    ul{padding-left:22px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.button{display:inline-block;padding:11px 16px;background:var(--yellow);border:1px solid var(--ink);border-radius:6px;color:var(--ink);font-size:12px;font-weight:850;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+    .note{padding:18px 20px;background:#fbe3d4;border:1px solid #eab99e;border-radius:8px;font-size:13px}.note strong{color:var(--orange-dark)}
+    footer{border-top:1px solid var(--line);border-bottom:0;padding:24px 0;color:var(--muted);font-size:11px}
+    @media(max-width:700px){.board{grid-template-columns:1fr}.board img{max-height:360px;object-fit:contain}main{padding-top:48px}header .wrap{padding:14px 0}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="/">Rdux 🦆</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#roadmap">Roadmap</a><a href="https://github.com/danimesq/kernel">Kernel</a><a href="https://github.com/danimesq/bootloader">Bootloader</a></nav></div></header>
+  <main class="wrap">
+    <div class="eyebrow">Hardware track · ARMv7 / AArch32</div>
+    <h1>Rdux on real hardware.</h1>
+    <p class="lede">The Orange Pi One is one of our concrete targets for bringing our Redox-based system to 32-bit ARM. This page follows the ongoing engineering work and will become the home of verified downloads when a usable image is ready.</p>
+    <div class="board">
+      <div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Top_view_of_an_Orange_Pi_One_single-board_computer.jpg" alt="Top view of an Orange Pi One single-board computer">
+        <p class="credit">Photo: Profpcde, Wikimedia Commons, CC0. <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_an_Orange_Pi_One_single-board_computer.jpg" target="_blank" rel="noopener">Image source and licensing ↗</a></p>
+      </div>
+      <div>
+        <span class="status">Ongoing progress · Not released</span>
+        <h2>Orange Pi One</h2>
+        <p><strong>Allwinner H3</strong> · quad-core ARM Cortex-A7 · ARMv7 / AArch32 · 512 MB RAM.</p>
+        <p>Our ARMv7 work is progressing through the kernel and bootloader foundations. The Orange Pi One is a hardware target for that work, not a claim of current full board support.</p>
+      </div>
+    </div>
+    <section class="panel">
+      <div class="eyebrow">Development status</div>
+      <h2>What is underway?</h2>
+      <ul>
+        <li><strong>Kernel:</strong> ARMv7 target wiring, toolchain checks, LPAE/memory-management groundwork, and context, interrupt, and per-CPU backend work have landed in the kernel development branch.</li>
+        <li><strong>Kernel boot milestone:</strong> the next step is to complete and validate a real-kernel QEMU boot, including the handoff into the kernel and its own serial output.</li>
+        <li><strong>Bootloader:</strong> AArch32 entry and handoff groundwork is being developed separately. An isolated smoke test is not yet the same as a production loader-to-kernel path.</li>
+        <li><strong>Physical hardware:</strong> Orange Pi One boot and board-specific initialization remain to be validated on the actual device.</li>
+        <li><strong>Peripherals:</strong> SD/MMC, serial console, Ethernet, USB, and other board-specific devices require explicit implementation and hardware testing.</li>
+      </ul>
+      <p>Track the implementation and its evidence in the <a href="https://github.com/danimesq/kernel">kernel repository</a> and <a href="https://github.com/danimesq/bootloader">bootloader repository</a>.</p>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">Downloads</div>
+      <h2>No public image yet.</h2>
+      <p>There is currently no verified Rdux image for the Orange Pi One to download. We will publish an image here only after the build artifact, boot procedure, supported hardware revision, and validation results are documented.</p>
+      <div class="note"><strong>Please do not flash experimental or unrelated Redox images expecting Orange Pi One support.</strong> A successful build or QEMU test alone does not establish that a physical-board image is ready.</div>
+      <div class="links">
+        <a class="button" href="https://github.com/danimesq/kernel">Kernel development ↗</a>
+        <a class="button" href="https://github.com/danimesq/bootloader">Bootloader development ↗</a>
+        <a class="button" href="https://github.com/danimesq/Rdux-meta">Project plan ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Rdux · Independent, AI-accelerated Redox-based development. <a href="/">Back to the project homepage</a>.</div></footer>
+</body>
+</html>
