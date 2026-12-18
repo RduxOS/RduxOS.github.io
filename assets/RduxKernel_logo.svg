@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="660" height="108" viewBox="24 57 660 108"
+     width="611" height="108" viewBox="24 57 611 108"
      role="img" aria-labelledby="logo-title logo-desc">
   <title id="logo-title">Rdux Kernel</title>
   <desc id="logo-desc">The Dux duck mascot framed by the Redox-inspired electron-shell motif, followed by the Rdux Kernel wordmark.</desc>
@@ -386,6 +386,6 @@
   <g id="wordmark" fill="#202124"
      font-family="Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
     <text x="125" y="139" font-size="100" font-weight="750" letter-spacing="-4">Rdux</text>
-    <text x="395" y="139" font-size="68" font-weight="500" letter-spacing="-1.5">Kernel</text>
+    <text x="385" y="139" font-size="68" font-weight="500" letter-spacing="-1.5">Kernel</text>
   </g>
 </svg>
