@@ -40,6 +40,7 @@
     .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 21px; }
     .brand-logo { display: block; width: 220px; height: auto; max-width: 100%; }
+    .hero-logo { display: block; width: min(100%, 430px); height: auto; margin: 0 0 34px; }
     nav { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--orange-dark); }
@@ -166,6 +167,7 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
+        <img class="hero-logo" src="assets/RduxKernel_logo.svg" alt="Rdux Kernel" width="534" height="108" fetchpriority="high">
         <div class="eyebrow">An independent RedoxOS fork · Ethical by design, accelerated by tools</div>
         <h1>Keep building.<br><span>Keep questioning.</span></h1>
         <p class="lede">Rdux is an ethical and AI-accelerated fork of RedoxOS. A place to improve the operating system, its language, and its engineering practices, even when an upstream decision says “not now” or “no”.</p>
