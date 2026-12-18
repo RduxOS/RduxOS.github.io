@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 128 128" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">Rdux</title>
+  <g fill="none" stroke="#202124" stroke-width="1.8">
+    <ellipse cx="64" cy="64" rx="53" ry="43" transform="rotate(-18 64 64)"/>
+    <ellipse cx="64" cy="64" rx="41" ry="53" transform="rotate(18 64 64)"/>
+    <ellipse cx="64" cy="64" rx="28" ry="53" transform="rotate(54 64 64)"/>
+  </g>
+  <g fill="#202124">
+    <circle cx="13" cy="43" r="3"/><circle cx="115" cy="85" r="3"/>
+    <circle cx="71" cy="11" r="3"/>
+  </g>
+  <image x="37" y="13" width="54" height="102"
+         xlink:href="Dux.svg" href="Dux.svg"
+         preserveAspectRatio="xMidYMid meet"/>
+</svg>
